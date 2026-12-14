@@ -3,222 +3,71 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Поддержка и FAQ — ZENTRIX Community</title>
-  <meta name="description" content="Ответы на частые вопросы, инструкция по подключению бота ZENTRIX в беседу ВКонтакте и официальные каналы поддержки.">
-  <meta property="og:title" content="Поддержка — ZENTRIX Community">
-  <meta property="og:description" content="FAQ по настройке модерации, антиспама и игровой экономики ZENTRIX.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/img/og-banner.svg">
-  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <title>ZENTRIX Community: поддержка</title>
   <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <div class="page-loader" id="pageLoader"></div>
-  <div class="ambient-canvas" aria-hidden="true">
-    <div class="ambient-grid"></div>
-    <div class="ambient-orb ambient-orb--blue"></div>
-    <div class="ambient-orb ambient-orb--violet"></div>
-  </div>
-
-  <header class="site-header" id="siteHeader">
-    <div class="container header-inner">
-      <a href="index.html" class="brand-logo" aria-label="ZENTRIX Community — На главную">
-        <span class="brand-mark">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <path d="M5 6H19L8 18H19" stroke="#60A5FA" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
-        <span>ZENTRIX</span>
-      </a>
-
-      <nav class="nav-desktop" aria-label="Основная навигация">
-        <a href="index.html" class="nav-link">Главная</a>
-        <a href="index.html#features" class="nav-link">Возможности</a>
-        <a href="index.html#game-world" class="nav-link">Игровой мир</a>
-        <a href="news.html" class="nav-link">Новости</a>
-        <a href="support.html" class="nav-link active">Поддержка</a>
-        <a href="about.html" class="nav-link">О проекте</a>
+  <header class="site-header">
+    <div class="container bar">
+      <a class="brand" href="index.html">ZENTRIX<span>Community</span></a>
+      <nav class="site-nav" aria-label="Основное меню">
+        <a href="index.html">Главная</a>
+        <a href="about.html">О проекте</a>
+        <a href="news.html">Новости</a>
+        <a href="support.html" aria-current="page">Поддержка</a>
       </nav>
-
-      <div class="header-actions">
-        <a href="https://t.me/ViseRussiaCrmp" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Telegram</a>
-        <a href="https://vk.ru/zentrixchatmanager" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">ВКонтакте</a>
-        <button class="burger-btn" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-            <line x1="3" y1="6" x2="21" y2="6"/>
-            <line x1="3" y1="12" x2="21" y2="12"/>
-            <line x1="3" y1="18" x2="21" y2="18"/>
-          </svg>
-        </button>
-      </div>
+      <button id="burgerBtn" class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileDrawer">
+        <span></span><span></span><span></span>
+      </button>
     </div>
+    <nav id="mobileDrawer" class="mobile-drawer" aria-label="Мобильное меню" aria-hidden="true">
+      <a href="index.html">Главная</a>
+      <a href="about.html">О проекте</a>
+      <a href="news.html">Новости</a>
+      <a href="support.html">Поддержка</a>
+    </nav>
   </header>
 
-  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Мобильная навигация">
-    <a href="index.html" class="nav-link">Главная</a>
-    <a href="index.html#features" class="nav-link">Возможности</a>
-    <a href="index.html#game-world" class="nav-link">Игровой мир</a>
-    <a href="news.html" class="nav-link">Новости</a>
-    <a href="support.html" class="nav-link active">Поддержка</a>
-    <a href="about.html" class="nav-link">О проекте</a>
-    <div class="mobile-drawer-actions">
-      <a href="https://vk.ru/zentrixchatmanager" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Сообщество ВК</a>
-      <a href="https://t.me/ViseRussiaCrmp" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Канал Telegram</a>
-    </div>
-  </nav>
-
   <main>
-    <section class="section" style="padding-bottom: 40px;">
-      <div class="container">
-        <div class="breadcrumbs">
-          <a href="index.html">Главная</a>
-          <span>/</span>
-          <span>Поддержка</span>
-        </div>
-
-        <div class="section-header" style="margin-bottom: 36px;">
-          <span class="section-eyebrow">Помощь и документация</span>
-          <h1 class="section-title">Центр поддержки ZENTRIX</h1>
-          <p class="section-subtitle">
-            Руководство по быстрому подключению, ответы на частые вопросы и прямые ссылки на официальные каналы связи.
-          </p>
-        </div>
-
-        <div class="grid-3" style="margin-bottom: 56px;">
-          <div class="glass-card">
-            <div class="card-icon">1</div>
-            <h3 class="card-title">Добавьте бота в беседу</h3>
-            <p class="card-text">
-              Перейдите в официальное сообщество ВКонтакте <a href="https://vk.ru/zentrixchatmanager" target="_blank" rel="noopener noreferrer" style="color: var(--accent-blue-bright);">vk.ru/zentrixchatmanager</a> и пригласите бота в нужный чат.
-            </p>
-          </div>
-          <div class="glass-card">
-            <div class="card-icon">2</div>
-            <h3 class="card-title">Выдайте права администратора</h3>
-            <p class="card-text">
-              Предоставьте боту права администратора беседы ВКонтакте, чтобы модерация, удаление спама и контроль участников работали без ограничений.
-            </p>
-          </div>
-          <div class="glass-card">
-            <div class="card-icon">3</div>
-            <h3 class="card-title">Настройте модули и экономику</h3>
-            <p class="card-text">
-              Активируйте фильтры ссылок, роли модераторов, статистику и игровые механики под задачи вашего сообщества.
-            </p>
-          </div>
-        </div>
-
-        <div class="section-header" style="margin-bottom: 28px;">
-          <span class="section-eyebrow">Частые вопросы</span>
-          <h2 class="section-title" style="font-size: 2rem;">FAQ по экосистеме ZENTRIX</h2>
-        </div>
-
-        <div class="grid-2">
-          <article class="glass-card">
-            <h3 class="card-title">Как работает защита от спама и рейд-атак?</h3>
-            <p class="card-text">
-              Модуль безопасности анализирует поток сообщений, подозрительные ссылки и резкие всплески активности в беседе, автоматически ограничивая нарушителей по заданным правилам.
-            </p>
-          </article>
-
-          <article class="glass-card">
-            <h3 class="card-title">Можно ли использовать модерацию и экономику вместе?</h3>
-            <p class="card-text">
-              Да. Архитектура ZENTRIX объединяет инструменты управления беседой, аналитику активности и игровой мир (баланс, банк, предприятия, вышки, транспорт и рейтинги) в единой системе.
-            </p>
-          </article>
-
-          <article class="glass-card">
-            <h3 class="card-title">Где следить за обновлениями и статусом бота?</h3>
-            <p class="card-text">
-              Все крупные релизы и новости публикуются на странице <a href="news.html" style="color: var(--accent-blue-bright);">«Новости»</a> этого портала, а также в сообществе ВКонтакте и Telegram-канале.
-            </p>
-          </article>
-
-          <article class="glass-card">
-            <h3 class="card-title">Куда обратиться при нестандартной ситуации?</h3>
-            <p class="card-text">
-              Напишите команде проекта через официальное сообщество ВКонтакте (<a href="https://vk.ru/zentrixchatmanager" target="_blank" rel="noopener noreferrer" style="color: var(--accent-blue-bright);">vk.ru/zentrixchatmanager</a>) или Telegram (<a href="https://t.me/ViseRussiaCrmp" target="_blank" rel="noopener noreferrer" style="color: var(--accent-blue-bright);">t.me/ViseRussiaCrmp</a>).
-            </p>
-          </article>
-        </div>
+    <section class="section container">
+      <h1 class="reveal">Поддержка</h1>
+      <p class="lead">Вопросы по игре и правилам задавайте в официальных страницах проекта.</p>
+      <div class="contacts reveal">
+        <a class="contact" href="https://t.me/ViseRussiaCrmp" target="_blank" rel="noopener noreferrer">
+          <strong>Telegram</strong>
+          <span>Официальная страница проекта</span>
+        </a>
+        <a class="contact" href="https://vk.ru/zentrixchatmanager" target="_blank" rel="noopener noreferrer">
+          <strong>ВКонтакте</strong>
+          <span>Официальная страница проекта</span>
+        </a>
       </div>
     </section>
 
-    <section class="section" style="padding-top: 20px;">
-      <div class="container">
-        <div class="community-banner">
-          <div style="max-width: 600px;">
-            <span class="section-eyebrow">Прямая связь</span>
-            <h2 class="section-title" style="font-size: 1.85rem; margin-bottom: 10px;">Нужна помощь с настройкой?</h2>
-            <p class="section-subtitle" style="font-size: 0.98rem;">
-              Перейдите в наши официальные сообщества ВКонтакте или Telegram, чтобы задать вопрос и получить актуальную информацию.
-            </p>
-          </div>
-          <div class="community-links">
-            <a href="https://vk.ru/zentrixchatmanager" target="_blank" rel="noopener noreferrer" class="btn btn-primary">ВКонтакте</a>
-            <a href="https://t.me/ViseRussiaCrmp" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Telegram</a>
-          </div>
-        </div>
-      </div>
+    <section class="section container prose">
+      <h2>Частые вопросы</h2>
+      <details>
+        <summary>Как получить помощь?</summary>
+        <p>Напишите в официальную страницу проекта, коротко опишите ситуацию и приложите скриншот, если он есть.</p>
+      </details>
+      <details>
+        <summary>Где узнать о новых событиях?</summary>
+        <p>Все объявления публикуются в разделе «Новости» на сайте и в официальных страницах проекта.</p>
+      </details>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a href="index.html" class="brand-logo" style="margin-bottom: 14px;">
-            <span class="brand-mark">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                <path d="M5 6H19L8 18H19" stroke="#60A5FA" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-            <span>ZENTRIX</span>
-          </a>
-          <p style="color: var(--text-secondary); font-size: 0.92rem; max-width: 320px;">
-            Технологичная экосистема управления сообществами ВКонтакте, интеллектуальной модерации и игровой экономики. Порядок начинается здесь.
-          </p>
-        </div>
-
-        <div>
-          <h4 class="footer-heading">Навигация</h4>
-          <ul class="footer-links">
-            <li><a href="index.html">Главная</a></li>
-            <li><a href="index.html#features">Возможности</a></li>
-            <li><a href="index.html#game-world">Игровой мир</a></li>
-            <li><a href="news.html">Новости проекта</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="footer-heading">Информация</h4>
-          <ul class="footer-links">
-            <li><a href="about.html">О проекте ZENTRIX</a></li>
-            <li><a href="support.html">Центр поддержки</a></li>
-            <li><a href="index.html#communities">Официальные ресурсы</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="footer-heading">Официальные каналы</h4>
-          <ul class="footer-links">
-            <li><a href="https://vk.ru/zentrixchatmanager" target="_blank" rel="noopener noreferrer">ВКонтакте — vk.ru/zentrixchatmanager</a></li>
-            <li><a href="https://t.me/ViseRussiaCrmp" target="_blank" rel="noopener noreferrer">Telegram — t.me/ViseRussiaCrmp</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 ZENTRIX Community. Все права защищены.</span>
-        <span>Официальный информационный портал экосистемы ZENTRIX</span>
-      </div>
+    <div class="container foot">
+      <p>© <span id="year"></span> ZENTRIX Community</p>
+      <p class="links">
+        <a href="https://vk.ru/zentrixchatmanager" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+        <a href="https://t.me/ViseRussiaCrmp" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </p>
     </div>
   </footer>
 
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js" defer></script>
 </body>
 </html>
