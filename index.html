@@ -3,282 +3,79 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZENTRIX Community — Порядок начинается здесь</title>
-  <meta name="description" content="Технологичная экосистема ZENTRIX для управления сообществами и беседами ВКонтакте, интеллектуальной модерации, антиспам-защиты, аналитики и игрового мира.">
-  <meta property="og:title" content="ZENTRIX Community — Порядок начинается здесь">
-  <meta property="og:description" content="Экосистема управления беседами ВКонтакте, модерации, безопасности и игровой экономики.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/img/og-banner.svg">
-  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=1">
+  <title>ZENTRIX Community</title>
+  <meta name="description" content="Портал сообщества ZENTRIX: новости, игровой мир и поддержка игроков.">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <div class="page-loader" id="pageLoader"></div>
-  <div class="ambient-canvas" aria-hidden="true">
-    <div class="ambient-grid"></div>
-    <div class="ambient-orb ambient-orb--blue"></div>
-    <div class="ambient-orb ambient-orb--violet"></div>
-  </div>
-
-  <header class="site-header" id="siteHeader">
-    <div class="container header-inner">
-      <a href="index.html" class="brand-logo" aria-label="ZENTRIX Community — На главную">
-        <span class="brand-mark">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <path d="M5 6H19L8 18H19" stroke="#60A5FA" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
-        <span>ZENTRIX</span>
-      </a>
-
-      <nav class="nav-desktop" aria-label="Основная навигация">
-        <a href="index.html" class="nav-link active">Главная</a>
-        <a href="#features" class="nav-link">Возможности</a>
-        <a href="#game-world" class="nav-link">Игровой мир</a>
-        <a href="news.html" class="nav-link">Новости</a>
-        <a href="support.html" class="nav-link">Поддержка</a>
-        <a href="about.html" class="nav-link">О проекте</a>
+  <header class="site-header">
+    <div class="container bar">
+      <a class="brand" href="index.html">ZENTRIX<span>Community</span></a>
+      <nav class="site-nav" aria-label="Основное меню">
+        <a href="index.html" aria-current="page">Главная</a>
+        <a href="about.html">О проекте</a>
+        <a href="news.html">Новости</a>
+        <a href="support.html">Поддержка</a>
       </nav>
-
-      <div class="header-actions">
-        <a href="https://t.me/ViseRussiaCrmp" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Telegram</a>
-        <a href="https://vk.ru/zentrixchatmanager" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">ВКонтакте</a>
-        <button class="burger-btn" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-            <line x1="3" y1="6" x2="21" y2="6"/>
-            <line x1="3" y1="12" x2="21" y2="12"/>
-            <line x1="3" y1="18" x2="21" y2="18"/>
-          </svg>
-        </button>
-      </div>
+      <button id="burgerBtn" class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileDrawer">
+        <span></span><span></span><span></span>
+      </button>
     </div>
+    <nav id="mobileDrawer" class="mobile-drawer" aria-label="Мобильное меню" aria-hidden="true">
+      <a href="index.html">Главная</a>
+      <a href="about.html">О проекте</a>
+      <a href="news.html">Новости</a>
+      <a href="support.html">Поддержка</a>
+    </nav>
   </header>
 
-  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Мобильная навигация">
-    <a href="index.html" class="nav-link active">Главная</a>
-    <a href="#features" class="nav-link">Возможности</a>
-    <a href="#game-world" class="nav-link">Игровой мир</a>
-    <a href="news.html" class="nav-link">Новости</a>
-    <a href="support.html" class="nav-link">Поддержка</a>
-    <a href="about.html" class="nav-link">О проекте</a>
-    <div class="mobile-drawer-actions">
-      <a href="https://vk.ru/zentrixchatmanager" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Сообщество ВК</a>
-      <a href="https://t.me/ViseRussiaCrmp" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Канал Telegram</a>
-    </div>
-  </nav>
-
   <main>
-    <section class="hero" id="core3DStage">
-      <div class="container">
-        <div class="hero-badge">✦ Экосистема ZENTRIX Core 3.0 · ВКонтакте</div>
-        <h1 class="hero-title">
-          Технологичный контроль <span class="text-gradient">ZENTRIX</span>
-        </h1>
-        <p class="hero-subtitle">
-          Порядок начинается здесь. Интеллектуальная платформа для администрирования бесед и сообществ ВКонтакте: мгновенная модерация, защита от спама и рейдов, аналитика активности и игровой мир в едином ядре.
-        </p>
-
-        <div class="hero-actions">
-          <a href="https://vk.ru/zentrixchatmanager" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Перейти в ВКонтакте</a>
-          <a href="https://t.me/ViseRussiaCrmp" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Telegram-канал</a>
-          <a href="#features" class="btn btn-secondary">Изучить систему</a>
-        </div>
-
-        <div class="hero-stats">
-          <div class="stat-card">
-            <div class="stat-value">&lt; 45 мс</div>
-            <div class="stat-label">Скорость реакции на инцидент</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value">24 / 7</div>
-            <div class="stat-label">Автономная защита бесед</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value">8 модулей</div>
-            <div class="stat-label">Модерация и игровая экономика</div>
-          </div>
-        </div>
+    <section class="hero container">
+      <h1 class="reveal">ZENTRIX Community</h1>
+      <p class="lead reveal">Новости проекта, знакомство с игровым миром и помощь игрокам в одном месте.</p>
+      <div class="actions reveal">
+        <a class="button primary" href="https://t.me/ViseRussiaCrmp" target="_blank" rel="noopener noreferrer">Перейти в Telegram</a>
+        <a class="button" href="https://vk.ru/zentrixchatmanager" target="_blank" rel="noopener noreferrer">Перейти во ВКонтакте</a>
       </div>
     </section>
 
-    <section class="section" id="features">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Архитектура возможностей</span>
-          <h2 class="section-title">Инструменты безупречного порядка</h2>
-          <p class="section-subtitle">
-            Каждый модуль ZENTRIX спроектирован для высоких нагрузок, прозрачного управления правами и комфорта участников ВКонтакте.
-          </p>
-        </div>
-
-        <div class="grid-3">
-          <article class="glass-card reveal">
-            <div class="card-icon" aria-hidden="true">🛡</div>
-            <h3 class="card-title">Умная модерация</h3>
-            <p class="card-text">
-              Иерархическая система ролей и доступов, автоматические предупреждения (варны), муты и прозрачный журнал действий.
-            </p>
-            <a href="news/zentrix-core-3-0.html" class="card-link">Подробнее о Core 3.0 →</a>
-          </article>
-
-          <article class="glass-card reveal">
-            <div class="card-icon" aria-hidden="true">⚡</div>
-            <h3 class="card-title">Защита от спама и рейдов</h3>
-            <p class="card-text">
-              Мгновенное пресечение флуда, нежелательных ссылок, массовых упоминаний и скоординированных атак ботов.
-            </p>
-            <a href="news/anti-spam-shield-v2.html" class="card-link">Модуль безопасности →</a>
-          </article>
-
-          <article class="glass-card reveal">
-            <div class="card-icon" aria-hidden="true">⊞</div>
-            <h3 class="card-title">Управление беседами</h3>
-            <p class="card-text">
-              Приветствия новых участников, закрепление регламентов, гибкие правила чата и стабильная работа в крупных сетях бесед.
-            </p>
-            <a href="support.html" class="card-link">Центр поддержки →</a>
-          </article>
-        </div>
+    <section class="section container" id="world">
+      <h2 class="reveal">Игровой мир</h2>
+      <div class="tabs reveal" role="tablist" aria-label="Разделы игрового мира">
+        <button class="tab-btn is-active" type="button" role="tab" id="tab-locations" aria-selected="true" aria-controls="panel-locations" data-tab="locations">Локации</button>
+        <button class="tab-btn" type="button" role="tab" id="tab-factions" aria-selected="false" aria-controls="panel-factions" data-tab="factions">Фракции</button>
+        <button class="tab-btn" type="button" role="tab" id="tab-events" aria-selected="false" aria-controls="panel-events" data-tab="events">События</button>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-locations" aria-labelledby="tab-locations" data-panel="locations">
+        <p>Ключевые места мира: города, районы и точки, где проходит жизнь сообщества.</p>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-factions" aria-labelledby="tab-factions" data-panel="factions" hidden>
+        <p>Группировки и организации мира: чем они занимаются и как к ним присоединиться.</p>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-events" aria-labelledby="tab-events" data-panel="events" hidden>
+        <p>Главные события мира. Анонсы и итоги публикуются в новостях.</p>
       </div>
     </section>
 
-    <section class="section" id="game-world">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Интерактивный мир</span>
-          <h2 class="section-title">Игровой мир и экономика</h2>
-          <p class="section-subtitle">
-            Переключайте разделы, чтобы посмотреть ключевые механики развития участников внутри экосистемы ZENTRIX.
-          </p>
-        </div>
-
-        <div class="world-tabs reveal" role="tablist" aria-label="Разделы игрового мира">
-          <button class="tab-btn active" type="button" data-tab-target="#economy">Экономика и банки</button>
-          <button class="tab-btn" type="button" data-tab-target="#rigs">Нефтяные вышки</button>
-          <button class="tab-btn" type="button" data-tab-target="#fleet">Транспорт и рейтинги</button>
-        </div>
-
-        <div class="world-panel active reveal" id="economy" data-world-panel="economy">
-          <div class="glass-card">
-            <h3 class="card-title">Баланс, банковские счета и предприятия</h3>
-            <p class="card-text">
-              Участники развивают личные профили, управляют средствами на счетах, открывают бизнесы и соревнуются в сезонных рейтингах.
-            </p>
-            <a href="news/economy-season-update.html" class="card-link">Обзор обновления экономики →</a>
-          </div>
-        </div>
-
-        <div class="world-panel reveal" id="rigs" data-world-panel="rigs">
-          <div class="glass-card">
-            <h3 class="card-title">Нефтяные вышки и добыча ресурсов</h3>
-            <p class="card-text">
-              Постепенная модернизация вышек, контроль добычи и распределение дохода для тех, кто строит долгосрочную стратегию.
-            </p>
-            <a href="news/economy-season-update.html" class="card-link">Подробнее о механиках →</a>
-          </div>
-        </div>
-
-        <div class="world-panel reveal" id="fleet" data-world-panel="fleet">
-          <div class="glass-card">
-            <h3 class="card-title">Автопарк, достижения и таблицы лидеров</h3>
-            <p class="card-text">
-              Коллекционирование транспорта, выполнение игровых достижений и сравнение прогресса с другими участниками сообщества.
-            </p>
-            <a href="news.html" class="card-link">Все новости проекта →</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Лента проекта</span>
-          <h2 class="section-title">Последние новости</h2>
-          <p class="section-subtitle">
-            Актуальные релизы, обновления игрового мира и важные анонсы экосистемы ZENTRIX.
-          </p>
-        </div>
-
-        <div class="grid-3" id="latestNewsGrid"></div>
-      </div>
-    </section>
-
-    <section class="section" id="communities">
-      <div class="container">
-        <div class="community-banner reveal">
-          <div>
-            <span class="section-eyebrow" style="margin-bottom: 6px;">Официальные ресурсы</span>
-            <h2 class="section-title" style="margin-bottom: 8px;">Присоединяйтесь к ZENTRIX Community</h2>
-            <p class="section-subtitle" style="max-width: 560px;">
-              Следите за обновлениями, задавайте вопросы и общайтесь с участниками на официальных площадках проекта.
-            </p>
-          </div>
-          <div class="community-links">
-            <a href="https://vk.ru/zentrixchatmanager" target="_blank" rel="noopener noreferrer" class="btn btn-primary">ВКонтакте</a>
-            <a href="https://t.me/ViseRussiaCrmp" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Telegram</a>
-          </div>
-        </div>
-      </div>
+    <section class="section container">
+      <h2 class="reveal">Последние новости</h2>
+      <div id="latestNewsGrid" class="news-grid"></div>
+      <p class="more"><a href="news.html">Все новости</a></p>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a href="index.html" class="brand-logo" style="margin-bottom: 14px;">
-            <span class="brand-mark">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                <path d="M5 6H19L8 18H19" stroke="#60A5FA" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-            <span>ZENTRIX</span>
-          </a>
-          <p style="color: var(--text-secondary); font-size: 0.92rem; max-width: 320px;">
-            Технологичная экосистема управления сообществами ВКонтакте, интеллектуальной модерации и игровой экономики. Порядок начинается здесь.
-          </p>
-        </div>
-
-        <div>
-          <h4 class="footer-heading">Навигация</h4>
-          <ul class="footer-links">
-            <li><a href="index.html">Главная</a></li>
-            <li><a href="#features">Возможности</a></li>
-            <li><a href="#game-world">Игровой мир</a></li>
-            <li><a href="news.html">Новости проекта</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="footer-heading">Информация</h4>
-          <ul class="footer-links">
-            <li><a href="about.html">О проекте ZENTRIX</a></li>
-            <li><a href="support.html">Центр поддержки</a></li>
-            <li><a href="#communities">Официальные ресурсы</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="footer-heading">Официальные каналы</h4>
-          <ul class="footer-links">
-            <li><a href="https://vk.ru/zentrixchatmanager" target="_blank" rel="noopener noreferrer">ВКонтакте — vk.ru/zentrixchatmanager</a></li>
-            <li><a href="https://t.me/ViseRussiaCrmp" target="_blank" rel="noopener noreferrer">Telegram — t.me/ViseRussiaCrmp</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 ZENTRIX Community. Все права защищены.</span>
-        <span>Официальный информационный портал экосистемы ZENTRIX</span>
-      </div>
+    <div class="container foot">
+      <p>© <span id="year"></span> ZENTRIX Community</p>
+      <p class="links">
+        <a href="https://vk.ru/zentrixchatmanager" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+        <a href="https://t.me/ViseRussiaCrmp" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </p>
     </div>
   </footer>
 
-  <script src="assets/js/main.js"></script>
-  <script src="assets/js/news.js"></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/news.js" defer></script>
 </body>
 </html>
