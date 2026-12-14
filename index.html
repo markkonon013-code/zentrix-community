@@ -71,7 +71,7 @@
   </nav>
 
   <main>
-    <section class="hero">
+    <section class="hero" id="core3DStage">
       <div class="container">
         <div class="hero-badge">✦ Экосистема ZENTRIX Core 3.0 · ВКонтакте</div>
         <h1 class="hero-title">
@@ -156,12 +156,12 @@
         </div>
 
         <div class="world-tabs reveal" role="tablist" aria-label="Разделы игрового мира">
-          <button class="tab-btn active" type="button" data-world-tab="economy">Экономика и банки</button>
-          <button class="tab-btn" type="button" data-world-tab="rigs">Нефтяные вышки</button>
-          <button class="tab-btn" type="button" data-world-tab="fleet">Транспорт и рейтинги</button>
+          <button class="tab-btn active" type="button" data-tab-target="#economy">Экономика и банки</button>
+          <button class="tab-btn" type="button" data-tab-target="#rigs">Нефтяные вышки</button>
+          <button class="tab-btn" type="button" data-tab-target="#fleet">Транспорт и рейтинги</button>
         </div>
 
-        <div class="world-panel active reveal" data-world-panel="economy">
+        <div class="world-panel active reveal" id="economy" data-world-panel="economy">
           <div class="glass-card">
             <h3 class="card-title">Баланс, банковские счета и предприятия</h3>
             <p class="card-text">
@@ -171,7 +171,7 @@
           </div>
         </div>
 
-        <div class="world-panel reveal" data-world-panel="rigs">
+        <div class="world-panel reveal" id="rigs" data-world-panel="rigs">
           <div class="glass-card">
             <h3 class="card-title">Нефтяные вышки и добыча ресурсов</h3>
             <p class="card-text">
@@ -181,7 +181,7 @@
           </div>
         </div>
 
-        <div class="world-panel reveal" data-world-panel="fleet">
+        <div class="world-panel reveal" id="fleet" data-world-panel="fleet">
           <div class="glass-card">
             <h3 class="card-title">Автопарк, достижения и таблицы лидеров</h3>
             <p class="card-text">
