@@ -1,12 +1,12 @@
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Unbounded:wght@500;700&display=swap");
 
 :root {
-  --night: #0e1321;
-  --hull: #151c2c;
-  --seam: #28324a;
-  --ink: #e9e6de;
-  --dust: #8c96ab;
-  --copper: #d9a066;
+  --night: #0c1424;
+  --hull: #141e33;
+  --seam: #26344f;
+  --ink: #e8f1f8;
+  --dust: #8fa0b8;
+  --ice: #8fd3ff;
   --display: "Unbounded", system-ui, sans-serif;
   --body: "IBM Plex Sans", system-ui, sans-serif;
 }
@@ -14,124 +14,106 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  font: 400 1rem/1.65 var(--body);
-  color: var(--ink);
-  background: var(--night);
-}
-
-a { color: var(--copper); text-underline-offset: 0.2em; }
+body { margin: 0; min-height: 100vh; font: 400 1rem/1.65 var(--body); color: var(--ink); background: var(--night); }
+a { color: var(--ice); text-underline-offset: 0.2em; }
 a:hover { color: var(--ink); }
-:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
-
+:focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; }
 h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.2; margin: 0 0 0.6em; }
 h1 { font-size: clamp(2rem, 6vw, 3.6rem); letter-spacing: -0.02em; }
 h2 { font-size: clamp(1.35rem, 3.5vw, 1.9rem); }
 p { margin: 0 0 1em; color: var(--dust); }
 p:last-child { margin-bottom: 0; }
-
 .container { width: min(100% - 2rem, 1080px); margin-inline: auto; }
 .section { padding-block: clamp(2.5rem, 7vw, 4.5rem); }
 .prose { max-width: 66ch; }
-.prose p { color: var(--ink); }
-.lead { max-width: 56ch; font-size: clamp(1.05rem, 2.2vw, 1.25rem); color: var(--ink); }
+.prose p, .lead { color: var(--ink); }
+.lead { max-width: 56ch; font-size: clamp(1.05rem, 2.2vw, 1.25rem); }
 .more { margin-top: 1.5rem; }
+main, .site-footer { position: relative; z-index: 1; }
+
+/* Прелоадер: скрывает скрипт; если скрипт не сработал, CSS скрывает его сам */
+.page-loader { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--night); animation: loaderOut 0.6s ease 3.2s forwards; }
+.page-loader.is-hidden { opacity: 0; visibility: hidden; transition: opacity 0.5s ease, visibility 0.5s; }
+.loader-mark { width: 40px; height: 40px; border-radius: 50%; border: 2px solid rgb(143 211 255 / 0.2); border-top-color: var(--ice); animation: loaderSpin 0.9s linear infinite; }
+@keyframes loaderOut { to { opacity: 0; visibility: hidden; } }
+@keyframes loaderSpin { to { transform: rotate(360deg); } }
+
+/* Снег на canvas */
+.snow-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 
 /* Шапка и мобильное меню */
-.site-header {
-  position: sticky; top: 0; z-index: 10;
-  background: rgb(14 19 33 / 0.92);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--seam);
-}
-.bar { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-.brand { font: 700 1rem var(--display); color: var(--ink); text-decoration: none; }
-.brand span { color: var(--copper); margin-left: 0.35em; }
-.site-nav { display: flex; gap: 1.6rem; }
+.site-header { position: sticky; top: 0; z-index: 10; background: rgb(12 20 36 / 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--seam); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 64px; }
+.brand { font: 700 1rem var(--display); color: var(--ink); text-decoration: none; white-space: nowrap; }
+.brand span { color: var(--ice); margin-left: 0.35em; }
+.site-nav { display: flex; gap: 1.5rem; }
 .site-nav a, .mobile-drawer a { color: var(--dust); text-decoration: none; }
 .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--ink); }
-
-.burger {
-  display: none; position: relative; width: 44px; height: 44px; padding: 0; cursor: pointer;
-  border: 1px solid var(--seam); border-radius: 8px; background: var(--hull);
-}
-.burger span {
-  position: absolute; left: 12px; right: 12px; height: 2px; border-radius: 2px;
-  background: var(--ink); transition: transform 0.3s ease, opacity 0.3s ease;
-}
+.bar-actions { display: flex; align-items: center; gap: 0.6rem; }
+.winter-toggle { padding: 0.45rem 0.8rem; border: 1px solid var(--seam); border-radius: 999px; background: transparent; color: var(--dust); font: 500 0.875rem/1 var(--body); cursor: pointer; white-space: nowrap; }
+.winter-toggle[aria-pressed="true"] { border-color: var(--ice); color: var(--ice); }
+.winter-toggle:hover { color: var(--ink); }
+.burger { display: none; position: relative; width: 44px; height: 44px; padding: 0; border: 1px solid var(--seam); border-radius: 8px; background: var(--hull); cursor: pointer; }
+.burger span { position: absolute; left: 12px; right: 12px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform 0.3s ease, opacity 0.3s ease; }
 .burger span:nth-child(1) { top: 14px; }
 .burger span:nth-child(2) { top: 21px; }
 .burger span:nth-child(3) { top: 28px; }
 .burger.is-active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .burger.is-active span:nth-child(2) { opacity: 0; }
 .burger.is-active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-.mobile-drawer {
-  display: none; position: absolute; top: 100%; left: 0; right: 0;
-  padding: 0.5rem 1rem 1rem; background: var(--night); border-bottom: 1px solid var(--seam);
-}
+.mobile-drawer { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 0.5rem 1rem 1rem; background: var(--night); border-bottom: 1px solid var(--seam); }
 .mobile-drawer.is-open { display: block; }
 .mobile-drawer a { display: block; padding: 0.85rem 0; border-top: 1px solid var(--seam); font-size: 1.05rem; }
+@media (max-width: 760px) { .site-nav { display: none; } .burger { display: block; } }
+@media (max-width: 480px) { .brand span { display: none; } }
 
-@media (max-width: 760px) {
-  .site-nav { display: none; }
-  .burger { display: block; }
-}
-
-/* Первый экран и кнопки */
-.hero { padding-block: clamp(3.5rem, 12vw, 7rem) clamp(2rem, 6vw, 3.5rem); }
+/* Первый экран */
+.hero { padding-block: clamp(3rem, 10vw, 6.5rem) clamp(2rem, 6vw, 3.5rem); }
+.badge { display: inline-block; margin-bottom: 1.2rem; padding: 0.3rem 0.85rem; border: 1px solid var(--ice); border-radius: 999px; color: var(--ice); font-size: 0.85rem; font-weight: 500; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
-.button {
-  padding: 0.7rem 1.2rem; border: 1px solid var(--seam); border-radius: 8px;
-  color: var(--ink); font-weight: 600; text-decoration: none;
-  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
-}
-.button:hover { border-color: var(--copper); color: var(--ink); }
-.button.primary { background: var(--copper); border-color: var(--copper); color: var(--night); }
-.button.primary:hover { background: transparent; color: var(--copper); }
+.button { padding: 0.7rem 1.2rem; border: 1px solid var(--seam); border-radius: 8px; color: var(--ink); font-weight: 600; text-decoration: none; transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease; }
+.button:hover { border-color: var(--ice); color: var(--ink); }
+.button.primary { background: var(--ice); border-color: var(--ice); color: var(--night); }
+.button.primary:hover { background: transparent; color: var(--ice); }
+
+/* Сцена ядра: CSS 3D без библиотек */
+.core-stage { position: relative; width: min(260px, 70vw); aspect-ratio: 1; margin-inline: auto; perspective: 800px; }
+.core { position: absolute; inset: 0; transform-style: preserve-3d; animation: coreSpin 22s linear infinite; }
+.core-stage.is-paused .core, .core-stage.is-paused .core-dot { animation-play-state: paused; }
+.ring { position: absolute; inset: 8%; border: 1.5px solid rgb(143 211 255 / 0.75); border-radius: 50%; }
+.ring-a { transform: rotateX(72deg); }
+.ring-b { transform: rotateY(72deg); }
+.ring-c { transform: rotateX(72deg) rotateZ(45deg); }
+html:not(.winter-off) .ring { box-shadow: 0 0 16px rgb(143 211 255 / 0.35); }
+.core-dot { position: absolute; left: 50%; top: 50%; width: 22%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, #fff 0%, var(--ice) 55%, transparent 72%); animation: pulse 3.2s ease-in-out infinite; }
+@keyframes coreSpin { to { transform: rotateY(360deg); } }
+@keyframes pulse { 50% { opacity: 0.55; } }
 
 /* Вкладки игрового мира */
 .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; border-bottom: 1px solid var(--seam); margin-bottom: 1.5rem; }
-.tab-btn {
-  position: relative; padding: 0.7rem 0; border: 0; background: none; cursor: pointer;
-  font: 500 1rem/1.2 var(--body); color: var(--dust);
-}
-.tab-btn::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
-  background: var(--copper); transform: scaleX(0); transition: transform 0.3s ease;
-}
+.tab-btn { position: relative; padding: 0.7rem 0; border: 0; background: none; color: var(--dust); font: 500 1rem/1.2 var(--body); cursor: pointer; }
+.tab-btn::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ice); transform: scaleX(0); transition: transform 0.3s ease; }
 .tab-btn:hover, .tab-btn.is-active { color: var(--ink); }
 .tab-btn.is-active::after { transform: scaleX(1); }
 .tab-panel { max-width: 66ch; animation: fade 0.4s ease; }
 .tab-panel p { color: var(--ink); font-size: 1.05rem; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
 /* Новости: список с датой и текстом */
 .news-grid { display: grid; border-top: 1px solid var(--seam); }
-.news-card {
-  display: grid; grid-template-columns: 9rem 1fr; gap: 0.5rem 1.5rem;
-  padding: 1.3rem 0; border-bottom: 1px solid var(--seam); color: var(--ink); text-decoration: none;
-}
-.news-card:hover .news-title { color: var(--copper); }
-.news-date { color: var(--dust); font-size: 0.9rem; padding-top: 0.2rem; }
+.news-card { display: grid; grid-template-columns: 9rem 1fr; gap: 0.5rem 1.5rem; padding: 1.3rem 0; border-bottom: 1px solid var(--seam); color: var(--ink); text-decoration: none; }
+.news-card:hover .news-title { color: var(--ice); }
+.news-date { padding-top: 0.2rem; color: var(--dust); font-size: 0.9rem; }
 .news-body { display: grid; gap: 0.3rem; }
-.news-tag { color: var(--copper); font-size: 0.85rem; font-weight: 500; }
+.news-tag { color: var(--ice); font-size: 0.85rem; font-weight: 500; }
 .news-title { font: 600 1.1rem/1.3 var(--body); margin: 0; transition: color 0.2s ease; }
 .news-excerpt { margin: 0; color: var(--dust); }
-
-@media (max-width: 600px) {
-  .news-card { grid-template-columns: 1fr; }
-}
+@media (max-width: 600px) { .news-card { grid-template-columns: 1fr; } }
 
 /* Поддержка */
 .contacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
-.contact {
-  display: grid; gap: 0.3rem; padding: 1.25rem; border: 1px solid var(--seam); border-radius: 10px;
-  color: var(--ink); text-decoration: none; transition: border-color 0.2s ease;
-}
-.contact:hover { border-color: var(--copper); color: var(--ink); }
+.contact { display: grid; gap: 0.3rem; padding: 1.25rem; border: 1px solid var(--seam); border-radius: 10px; color: var(--ink); text-decoration: none; transition: border-color 0.2s ease; }
+.contact:hover { border-color: var(--ice); color: var(--ink); }
 .contact strong { font: 600 1.05rem var(--display); }
 .contact span { color: var(--dust); font-size: 0.95rem; }
 details { padding: 1rem 0; border-top: 1px solid var(--seam); }
@@ -144,14 +126,11 @@ details p { margin: 0.6rem 0 0; }
 .foot p { margin: 0; }
 .foot .links { display: flex; gap: 1.2rem; }
 
-/* Появление при прокрутке */
-.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.8s ease, transform 0.8s ease; }
-.js .reveal.is-visible { opacity: 1; transform: none; }
-
-@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+/* Появление блоков: скрываются только после успешного запуска скрипта (класс motion-ready на html) */
+.reveal { transition: opacity 0.8s ease, transform 0.8s ease; }
+.motion-ready .reveal:not(.is-visible) { opacity: 0; transform: translateY(14px); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  .js .reveal { opacity: 1; transform: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
