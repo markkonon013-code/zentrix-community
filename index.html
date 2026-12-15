@@ -5,38 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ZENTRIX Community</title>
   <meta name="description" content="Портал сообщества ZENTRIX: новости, игровой мир и поддержка игроков.">
+  <meta property="og:title" content="ZENTRIX Community">
+  <meta property="og:description" content="Новости, игровой мир и поддержка игроков.">
+  <meta property="og:image" content="assets/img/og-banner.svg">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
-  <script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
-  <header class="site-header">
-    <div class="container bar">
-      <a class="brand" href="index.html">ZENTRIX<span>Community</span></a>
-      <nav class="site-nav" aria-label="Основное меню">
-        <a href="index.html" aria-current="page">Главная</a>
-        <a href="about.html">О проекте</a>
-        <a href="news.html">Новости</a>
-        <a href="support.html">Поддержка</a>
-      </nav>
-      <button id="burgerBtn" class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileDrawer">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-    <nav id="mobileDrawer" class="mobile-drawer" aria-label="Мобильное меню" aria-hidden="true">
-      <a href="index.html">Главная</a>
-      <a href="about.html">О проекте</a>
-      <a href="news.html">Новости</a>
-      <a href="support.html">Поддержка</a>
-    </nav>
-  </header>
+<body data-page="home" data-root="./">
+  <div id="pageLoader" class="page-loader" aria-hidden="true"><span class="loader-mark"></span></div>
 
   <main>
     <section class="hero container">
+      <span class="badge">Зимний сезон</span>
       <h1 class="reveal">ZENTRIX Community</h1>
       <p class="lead reveal">Новости проекта, знакомство с игровым миром и помощь игрокам в одном месте.</p>
       <div class="actions reveal">
         <a class="button primary" href="https://t.me/ViseRussiaCrmp" target="_blank" rel="noopener noreferrer">Перейти в Telegram</a>
         <a class="button" href="https://vk.ru/zentrixchatmanager" target="_blank" rel="noopener noreferrer">Перейти во ВКонтакте</a>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div id="core3DStage" class="core-stage reveal" aria-hidden="true">
+        <div class="core">
+          <span class="ring ring-a"></span>
+          <span class="ring ring-b"></span>
+          <span class="ring ring-c"></span>
+          <span class="core-dot"></span>
+        </div>
       </div>
     </section>
 
@@ -64,16 +60,6 @@
       <p class="more"><a href="news.html">Все новости</a></p>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="container foot">
-      <p>© <span id="year"></span> ZENTRIX Community</p>
-      <p class="links">
-        <a href="https://vk.ru/zentrixchatmanager" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
-        <a href="https://t.me/ViseRussiaCrmp" target="_blank" rel="noopener noreferrer">Telegram</a>
-      </p>
-    </div>
-  </footer>
 
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/news.js" defer></script>
