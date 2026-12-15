@@ -4,49 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ZENTRIX Community: как мы будем публиковать обновления</title>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/style.css">
-  <script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
-  <header class="site-header">
-    <div class="container bar">
-      <a class="brand" href="../index.html">ZENTRIX<span>Community</span></a>
-      <nav class="site-nav" aria-label="Основное меню">
-        <a href="../index.html">Главная</a>
-        <a href="../about.html">О проекте</a>
-        <a href="../news.html" aria-current="page">Новости</a>
-        <a href="../support.html">Поддержка</a>
-      </nav>
-      <button id="burgerBtn" class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileDrawer">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-    <nav id="mobileDrawer" class="mobile-drawer" aria-label="Мобильное меню" aria-hidden="true">
-      <a href="../index.html">Главная</a>
-      <a href="../about.html">О проекте</a>
-      <a href="../news.html">Новости</a>
-      <a href="../support.html">Поддержка</a>
-    </nav>
-  </header>
+<body data-page="news" data-root="../">
+  <div id="pageLoader" class="page-loader" aria-hidden="true"><span class="loader-mark"></span></div>
 
   <main class="section container">
     <article class="prose">
-      <h1>Как мы будем публиковать обновления</h1>
+      <h1 class="reveal">Как мы будем публиковать обновления</h1>
       <p>Новости выходят в разделе «Новости» на сайте и дублируются в официальных страницах проекта.</p>
       <p>Каждое обновление получает дату и короткое описание, чтобы его было легко найти.</p>
       <p class="more"><a href="../news.html">Все новости</a></p>
     </article>
   </main>
-
-  <footer class="site-footer">
-    <div class="container foot">
-      <p>© <span id="year"></span> ZENTRIX Community</p>
-      <p class="links">
-        <a href="https://vk.ru/zentrixchatmanager" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
-        <a href="https://t.me/ViseRussiaCrmp" target="_blank" rel="noopener noreferrer">Telegram</a>
-      </p>
-    </div>
-  </footer>
 
   <script src="../assets/js/main.js" defer></script>
 </body>
