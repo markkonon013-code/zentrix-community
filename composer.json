@@ -1,0 +1,15 @@
+{
+  "name": "zentrix/community-site",
+  "description": "ZENTRIX community platform website",
+  "type": "project",
+  "require": {
+    "php": "^8.0",
+    "phpmailer/phpmailer": "7.5.0"
+  },
+  "config": {
+    "sort-packages": true,
+    "platform": {
+      "php": "8.0.0"
+    }
+  }
+}
