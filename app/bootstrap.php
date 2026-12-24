@@ -51,6 +51,32 @@ function verify_csrf(): bool {
     $sent = $_POST['csrf_token'] ?? '';
     return is_string($sent) && isset($_SESSION['csrf']) && hash_equals($_SESSION['csrf'], $sent);
 }
+
+/**
+ * Counts requests in a fixed window. The key is never stored in plaintext.
+ * Requires the rate_limits table from database/schema.sql.
+ */
+function rate_limit_hit(string $action, string $identity, int $limit, int $windowSeconds): bool {
+    if ($action === '' || $identity === '' || $limit < 1 || $windowSeconds < 1) {
+        throw new InvalidArgumentException('Invalid rate limit parameters.');
+    }
+    $secret = env_value('ZENTRIX_APP_KEY', '');
+    $material = $action."\0".$identity;
+    $rateKey = $secret !== '' ? hash_hmac('sha256', $material, $secret) : hash('sha256', $material);
+    $now = time();
+    $cutoff = $now - $windowSeconds;
+    $pdo = db();
+    $upsert = $pdo->prepare(
+        'INSERT INTO rate_limits (rate_key, action, window_started_at, attempts) VALUES (?, ?, ?, 1)
+         ON DUPLICATE KEY UPDATE
+           attempts = IF(window_started_at < ?, 1, attempts + 1),
+           window_started_at = IF(window_started_at < ?, ?, window_started_at)'
+    );
+    $upsert->execute([$rateKey, $action, $now, $cutoff, $cutoff, $now]);
+    $query = $pdo->prepare('SELECT attempts FROM rate_limits WHERE rate_key = ? LIMIT 1');
+    $query->execute([$rateKey]);
+    return (int)$query->fetchColumn() <= $limit;
+}
 function current_user(): ?array {
     if (empty($_SESSION['user_id'])) return null;
     try {
@@ -77,11 +103,16 @@ function require_auth(): array {
     return $user;
 }
 function audit_event(?int $userId, string $event, array $metadata = []): void {
-    $ip = $_SERVER['REMOTE_ADDR'] ?? '';
-    $key = env_value('ZENTRIX_APP_KEY', '');
-    $ipHash = $key !== '' ? hash_hmac('sha256', $ip, $key) : null;
-    $stmt = db()->prepare('INSERT INTO audit_logs (user_id, event, metadata, ip_hash, created_at) VALUES (?, ?, ?, ?, NOW())');
-    $stmt->execute([$userId, $event, json_encode($metadata, JSON_UNESCAPED_UNICODE), $ipHash]);
+    try {
+        $ip = $_SERVER['REMOTE_ADDR'] ?? '';
+        $key = env_value('ZENTRIX_APP_KEY', '');
+        $ipHash = $key !== '' ? hash_hmac('sha256', $ip, $key) : null;
+        $stmt = db()->prepare('INSERT INTO audit_logs (user_id, event, metadata, ip_hash, created_at) VALUES (?, ?, ?, ?, NOW())');
+        $stmt->execute([$userId, $event, json_encode($metadata, JSON_UNESCAPED_UNICODE), $ipHash]);
+    } catch (Throwable $exception) {
+        // Audit is best-effort: an audit outage must not undo a successful auth action.
+        error_log('ZENTRIX audit write failed: '.$exception->getMessage());
+    }
 }
 function page_error(string $message): void {
     http_response_code(400);

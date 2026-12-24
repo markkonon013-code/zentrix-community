@@ -24,3 +24,12 @@ CREATE TABLE IF NOT EXISTS audit_logs (
   KEY idx_audit_user (user_id),
   CONSTRAINT fk_audit_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS rate_limits (
+  rate_key CHAR(64) NOT NULL,
+  action VARCHAR(32) NOT NULL,
+  window_started_at BIGINT UNSIGNED NOT NULL,
+  attempts INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (rate_key),
+  KEY idx_rate_limits_window (window_started_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

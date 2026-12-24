@@ -13,13 +13,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $error = 'Укажите имя, корректный email и пароль длиной не менее 12 символов.';
         } else {
             try {
-                $stmt = db()->prepare('INSERT INTO users (email, display_name, password_hash, role, status, created_at) VALUES (?, ?, ?, \'user\', \'active\', NOW())');
-                $stmt->execute([$email, $name, password_hash($password, PASSWORD_DEFAULT)]);
-                $id = (int)db()->lastInsertId();
-                session_regenerate_id(true);
-                $_SESSION['user_id'] = $id;
-                audit_event($id, 'auth.register');
-                header('Location: /dashboard.php'); exit;
+                $ip = (string)($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+                if (!rate_limit_hit('register_ip', $ip, 5, 3600)) {
+                    http_response_code(429);
+                    $error = 'Превышен лимит регистраций. Повторите попытку через час.';
+                } else {
+                    $stmt = db()->prepare('INSERT INTO users (email, display_name, password_hash, role, status, created_at) VALUES (?, ?, ?, \'user\', \'active\', NOW())');
+                    $stmt->execute([$email, $name, password_hash($password, PASSWORD_DEFAULT)]);
+                    $id = (int)db()->lastInsertId();
+                    session_regenerate_id(true);
+                    $_SESSION['user_id'] = $id;
+                    audit_event($id, 'auth.register');
+                    header('Location: /dashboard.php'); exit;
+                }
             } catch (PDOException $exception) {
                 if ($exception->getCode() === '23000') $error = 'Аккаунт с таким email уже существует.';
                 else { error_log('ZENTRIX registration error: '.$exception->getMessage()); $error = 'Не удалось создать аккаунт. Попробуйте позже.'; }

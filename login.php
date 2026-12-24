@@ -12,16 +12,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $error = 'Проверьте адрес электронной почты и пароль.';
         } else {
             try {
-                $stmt = db()->prepare('SELECT id, password_hash, status FROM users WHERE email = ? LIMIT 1');
-                $stmt->execute([$email]);
-                $row = $stmt->fetch();
-                if ($row && $row['status'] === 'active' && password_verify($password, $row['password_hash'])) {
-                    session_regenerate_id(true);
-                    $_SESSION['user_id'] = (int)$row['id'];
-                    audit_event((int)$row['id'], 'auth.login');
-                    header('Location: /dashboard.php'); exit;
+                $ip = (string)($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+                $ipAllowed = rate_limit_hit('login_ip', $ip, 10, 900);
+                $identityAllowed = rate_limit_hit('login_identity', $email, 8, 900);
+                if (!$ipAllowed || !$identityAllowed) {
+                    http_response_code(429);
+                    $error = 'Слишком много попыток. Повторите вход через 15 минут.';
+                } else {
+                    $stmt = db()->prepare('SELECT id, password_hash, status FROM users WHERE email = ? LIMIT 1');
+                    $stmt->execute([$email]);
+                    $row = $stmt->fetch();
+                    if ($row && $row['status'] === 'active' && password_verify($password, $row['password_hash'])) {
+                        session_regenerate_id(true);
+                        $_SESSION['user_id'] = (int)$row['id'];
+                        audit_event((int)$row['id'], 'auth.login');
+                        header('Location: /dashboard.php'); exit;
+                    }
+                    $error = 'Не удалось войти. Проверьте данные и попробуйте снова.';
                 }
-                $error = 'Не удалось войти. Проверьте данные и попробуйте снова.';
             } catch (Throwable $exception) {
                 error_log('ZENTRIX login error: '.$exception->getMessage());
                 $error = 'Сервис авторизации временно недоступен.';
