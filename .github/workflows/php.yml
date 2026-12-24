@@ -1,0 +1,23 @@
+name: PHP checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.0'
+          extensions: pdo_mysql, mbstring
+          coverage: none
+      - name: PHP syntax
+        run: find . -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Verify required files
+        run: |
+          test -f index.php
+          test -f app/bootstrap.php
+          test -f database/schema.sql
+          test -f assets/site.css
