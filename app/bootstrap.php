@@ -53,15 +53,20 @@ function verify_csrf(): bool {
 }
 function current_user(): ?array {
     if (empty($_SESSION['user_id'])) return null;
-    $stmt = db()->prepare('SELECT id, email, display_name, role, status FROM users WHERE id = ? LIMIT 1');
-    $stmt->execute([(int)$_SESSION['user_id']]);
-    $user = $stmt->fetch();
-    if (!$user || $user['status'] !== 'active') {
-        $_SESSION = [];
-        session_regenerate_id(true);
+    try {
+        $stmt = db()->prepare('SELECT id, email, display_name, role, status FROM users WHERE id = ? LIMIT 1');
+        $stmt->execute([(int)$_SESSION['user_id']]);
+        $user = $stmt->fetch();
+        if (!$user || $user['status'] !== 'active') {
+            $_SESSION = [];
+            session_regenerate_id(true);
+            return null;
+        }
+        return $user;
+    } catch (Throwable $exception) {
+        error_log('ZENTRIX session lookup error: '.$exception->getMessage());
         return null;
     }
-    return $user;
 }
 function require_auth(): array {
     $user = current_user();
@@ -72,10 +77,11 @@ function require_auth(): array {
     return $user;
 }
 function audit_event(?int $userId, string $event, array $metadata = []): void {
-    $stmt = db()->prepare('INSERT INTO audit_logs (user_id, event, metadata, ip_hash, created_at) VALUES (?, ?, ?, ?, NOW())');
     $ip = $_SERVER['REMOTE_ADDR'] ?? '';
-    $key = env_value('ZENTRIX_APP_KEY', 'change-this-app-key-before-production');
-    $stmt->execute([$userId, $event, json_encode($metadata, JSON_UNESCAPED_UNICODE), hash_hmac('sha256', $ip, $key)]);
+    $key = env_value('ZENTRIX_APP_KEY', '');
+    $ipHash = $key !== '' ? hash_hmac('sha256', $ip, $key) : null;
+    $stmt = db()->prepare('INSERT INTO audit_logs (user_id, event, metadata, ip_hash, created_at) VALUES (?, ?, ?, ?, NOW())');
+    $stmt->execute([$userId, $event, json_encode($metadata, JSON_UNESCAPED_UNICODE), $ipHash]);
 }
 function page_error(string $message): void {
     http_response_code(400);
