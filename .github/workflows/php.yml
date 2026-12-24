@@ -22,3 +22,38 @@ jobs:
           test -f app/bootstrap.php
           test -f database/schema.sql
           test -f assets/site.css
+          test -f tests/integration.php
+  integration:
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:10.6
+        env:
+          MARIADB_ROOT_PASSWORD: test-root-password
+          MARIADB_DATABASE: zentrix_test
+          MARIADB_USER: zentrix_test
+          MARIADB_PASSWORD: test-password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    env:
+      ZENTRIX_DB_HOST: 127.0.0.1
+      ZENTRIX_DB_NAME: zentrix_test
+      ZENTRIX_DB_USER: zentrix_test
+      ZENTRIX_DB_PASS: test-password
+      ZENTRIX_APP_KEY: ci-test-key-not-for-production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.0'
+          extensions: pdo_mysql, mbstring
+          coverage: none
+      - name: Apply database schema
+        run: mysql --host=127.0.0.1 --port=3306 --user=zentrix_test --password=test-password zentrix_test < database/schema.sql
+      - name: Run MariaDB integration tests
+        run: php tests/integration.php
