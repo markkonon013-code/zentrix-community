@@ -36,9 +36,13 @@ $userId=(int)$pdo->lastInsertId();
 $token=issue_action_token($userId,'verify_email',3600);
 assert_true(consume_action_token($token,'verify_email')===$userId,'valid one-time token is consumed for its owner');
 assert_true(consume_action_token($token,'verify_email')===null,'consumed token cannot be reused');
+$pdo->prepare('UPDATE users SET email_verified_at=NOW() WHERE id=?')->execute([$userId]);
 $resetToken=issue_action_token($userId,'password_reset',3600);
 assert_true(consume_action_token($resetToken,'verify_email')===null,'token cannot be used for another purpose');
-assert_true(consume_action_token($resetToken,'password_reset')===$userId,'password reset token is accepted for its purpose');
+assert_true(reset_password_with_token($resetToken,'new-test-password-456'),'password reset updates the password and consumes the token atomically');
+$storedHash=$pdo->query('SELECT password_hash FROM users WHERE id='.(int)$userId)->fetchColumn();
+assert_true(password_verify('new-test-password-456',(string)$storedHash),'password reset stores a valid password hash');
+assert_true(!reset_password_with_token($resetToken,'another-test-password-789'),'password reset token cannot be reused');
 
 $before=(int)$pdo->query('SELECT COUNT(*) FROM audit_logs')->fetchColumn();
 audit_event($userId,'integration.test',['source'=>'ci']);

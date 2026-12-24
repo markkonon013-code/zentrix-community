@@ -8,16 +8,10 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
         $password=(string)($_POST['password']??''); $confirm=(string)($_POST['password_confirm']??'');
         if (strlen($password)<12 || $password!==$confirm) $error='Пароли должны совпадать и содержать не менее 12 символов.';
         else try {
-            $pdo=db(); $id=consume_action_token($token,'password_reset');
-            if (!$id) $error='Ссылка недействительна или срок её действия истёк.';
-            else {
-                $stmt=$pdo->prepare('UPDATE users SET password_hash=? WHERE id=? AND status=\'active\' AND email_verified_at IS NOT NULL');
-                $stmt->execute([password_hash($password,PASSWORD_DEFAULT),$id]);
-                if ($stmt->rowCount()===1) {
-                    $pdo->prepare('DELETE FROM auth_tokens WHERE user_id=?')->execute([$id]);
-                    audit_event($id,'auth.password_reset_completed'); $success='Пароль изменён. Теперь можно войти с новым паролем.';
-                } else $error='Не удалось обновить пароль.';
-            }
+            if (reset_password_with_token($token,$password)) {
+                audit_event(null,'auth.password_reset_completed');
+                $success='Пароль изменён. Теперь можно войти с новым паролем.';
+            } else $error='Ссылка недействительна или срок её действия истёк.';
         } catch (Throwable $exception) { error_log('ZENTRIX password reset error: '.$exception->getMessage()); $error='Не удалось изменить пароль. Попробуйте позже.'; }
     }
 }

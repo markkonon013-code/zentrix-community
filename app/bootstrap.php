@@ -133,6 +133,29 @@ function consume_action_token(string $token,string $purpose): ?int {
         $pdo->commit(); return (int)$row['user_id'];
     } catch (Throwable $exception) { $pdo->rollBack(); throw $exception; }
 }
+
+function reset_password_with_token(string $token,string $password): bool {
+    if (!preg_match('/^[a-f0-9]{64}$/D',$token)) return false;
+    $pdo=db();
+    $pdo->beginTransaction();
+    try {
+        $stmt=$pdo->prepare('SELECT id,user_id FROM auth_tokens WHERE token_hash=? AND purpose=\'password_reset\' AND expires_at>NOW() FOR UPDATE');
+        $stmt->execute([hash('sha256',$token)]);
+        $row=$stmt->fetch();
+        if (!$row) { $pdo->rollBack(); return false; }
+        $update=$pdo->prepare('UPDATE users SET password_hash=? WHERE id=? AND status=\'active\' AND email_verified_at IS NOT NULL');
+        $update->execute([password_hash($password,PASSWORD_DEFAULT),(int)$row['user_id']]);
+        if ($update->rowCount()!==1) { $pdo->rollBack(); return false; }
+        $delete=$pdo->prepare('DELETE FROM auth_tokens WHERE user_id=?');
+        $delete->execute([(int)$row['user_id']]);
+        $pdo->commit();
+        return true;
+    } catch (Throwable $exception) {
+        if ($pdo->inTransaction()) $pdo->rollBack();
+        throw $exception;
+    }
+}
+
 function page_error(string $message): void {
     http_response_code(400);
     echo '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/assets/site.css"><main class="auth-wrap"><section class="auth-card"><a class="brand" href="/"><span class="brand-mark">Z</span><span>ZENTRIX</span></a><h1>Не удалось выполнить действие</h1><p>'.e($message).'</p><a class="button button-primary" href="/">На главную</a></section></main></html>';
